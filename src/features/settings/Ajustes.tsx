@@ -11,12 +11,14 @@ import { downloadBlob } from '../files/fileUtils';
 import { countsOf, exportBackup, readBackup, restoreBackup, type Backup } from './backup';
 import './settings.css';
 import { APP_VERSION, checkForUpdate } from '../../lib/update';
+import { useCouple } from '../../couple/repo';
 
 const DURATIONS = [15, 30, 45, 60, 90];
 
 export default function Ajustes() {
   const account = useLiveQuery(async () => (await db.meta.get('sync.user'))?.value as string | undefined, []);
   const settings = useSettings();
+  const couple = useCouple();
   const subjects = useSubjects();
   const [checking, setChecking] = useState(false);
   const onCheckUpdate = async () => {
@@ -84,6 +86,13 @@ export default function Ajustes() {
           <CellLink to="/ajustes/sincronizar" label={account ? 'Conectado como' : 'Iniciar sesión'}
             value={account ?? 'Usuario y contraseña'} />
         </div>
+
+        <h2 className="group__label">Pareja</h2>
+        <div className="group">
+          <CellLink to="/pareja" label={<span className="row" style={{ gap: 10 }}><span className="settings-heart"><Icon name="heart" size={17} /></span>Pareja</span>}
+            value={couple.status === 'linked' ? (couple.partner ? `Con ${couple.partner.name}` : 'Esperando') : 'Sin vincular'} />
+        </div>
+        <p className="group__foot">Un espacio que compartes con tu pareja: vuestro mapa de viajes y más cosas que irán llegando.</p>
 
         <h2 className="group__label">Organización</h2>
         <div className="group">

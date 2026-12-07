@@ -1,0 +1,64 @@
+/* Pareja: presentación, invitación e inicio. El mapa tiene su propio CSS (map/mapa.css). */
+.pa-page { max-width: 640px; }
+.pa-bg { background: var(--bg-soft); min-height: 100dvh; }
+.pa-bg .navbar { background: rgba(247, 247, 247, .86); }
+.pa-center { text-align: center; }
+.pa-title { font-family: var(--font-display); font-weight: 800; font-size: 40px; letter-spacing: -.04em; line-height: 1; margin: 6px 0 16px; text-wrap: balance; }
+.pa-title--sm { font-size: 30px; margin-bottom: 4px; }
+.pa-lead { font-size: 15px; color: var(--ink-2); margin: 0 0 18px; text-wrap: pretty; }
+.pa-label { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.pa-note, .pa-foot { font-size: 13px; color: var(--ink-3); text-align: center; margin: 14px 0 0; }
+.pa-error { color: var(--danger); font-size: 14px; margin: 0; }
+.pa-pink { background: var(--pink); border-color: var(--pink); }
+.pa-codefield { font-family: var(--font-display); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+
+.pa-hero { display: grid; place-items: center; height: 130px; }
+.pa-av { display: inline-grid; place-items: center; border-radius: 50%; color: #fff; font-weight: 700; flex: none; border: 2px solid #fff; }
+.pa-av--sm { width: 24px; height: 24px; font-size: 11px; border-width: 1.5px; }
+.pa-av--md { width: 34px; height: 34px; font-size: 14px; }
+.pa-av--lg { width: 72px; height: 72px; font-size: 28px; border-width: 4px; }
+.pa-av--me { background: var(--ink); }
+.pa-av--partner { background: var(--pink); }
+.pa-hero .pa-av--lg { background: var(--rose); color: var(--pink); border-color: #fff; width: 84px; height: 84px; }
+
+.pa-ticks { list-style: none; padding: 0; margin: 0 0 24px; display: flex; flex-direction: column; gap: 14px; }
+.pa-ticks li { display: flex; gap: 12px; align-items: flex-start; font-size: 14px; color: var(--ink-2); }
+.pa-ticks b { display: block; font-size: 15px; color: var(--ink); }
+.pa-ticks__i { width: 30px; height: 30px; border-radius: 50%; background: var(--rose); color: var(--pink); display: grid; place-items: center; flex: none; }
+
+.pa-code {
+  font-family: var(--font-display); font-weight: 800; font-size: 21px; letter-spacing: .05em; text-align: center; padding: 16px 10px;
+  border-radius: 16px; background: var(--rose-soft); border: 1px dashed var(--rose-strong); font-variant-numeric: tabular-nums; user-select: all; overflow-wrap: anywhere;
+}
+.pa-code--sm { font-size: 17px; padding: 12px 8px; }
+.pa-qr { display: block; width: 170px; height: 170px; margin: 16px auto 4px; }
+.pa-wait { display: flex; align-items: center; justify-content: center; gap: 10px; color: var(--ink-2); font-size: 14px; margin: 14px 0 18px; }
+.pa-dots i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--pink); margin: 0 2px; animation: pa-blink 1.2s infinite; }
+.pa-dots i:nth-child(2) { animation-delay: .2s; }
+.pa-dots i:nth-child(3) { animation-delay: .4s; }
+@keyframes pa-blink { 50% { opacity: .2; } }
+
+.pa-couple { display: flex; align-items: center; gap: 14px; padding: 16px; border-radius: 18px; background: var(--rose-soft); border: 1px solid var(--line); }
+.pa-couple b { font-family: var(--font-display); font-size: 19px; letter-spacing: -.02em; display: block; }
+.pa-duo { display: inline-flex; }
+.pa-duo .pa-av + .pa-av { margin-left: -20px; }
+.pa-live { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--pink-text); font-weight: 600; }
+.pa-live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--pink); box-shadow: 0 0 0 3px var(--pink-soft); }
+
+.pa-mapcard { display: block; border: 1px solid var(--line); border-radius: 18px; background: #fff; overflow: hidden; color: var(--ink); }
+.pa-mini { display: block; width: 100%; height: auto; background: #fbf1f4; }
+.pa-mapcard__body { display: flex; align-items: center; gap: 12px; padding: 14px 16px 16px; }
+.pa-mapcard__text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.pa-mapcard__title { font-family: var(--font-display); font-weight: 800; font-size: 22px; letter-spacing: -.03em; }
+.pa-mapcard__sub { color: var(--ink-2); font-size: 13px; }
+.pa-big { font-family: var(--font-display); font-weight: 800; font-size: 34px; color: var(--pink); letter-spacing: -.04em; line-height: 1; margin-left: auto; text-align: right; }
+.pa-big small { display: block; font-family: var(--font); font-size: 11px; font-weight: 600; color: var(--ink-3); letter-spacing: 0; }
+.pa-soon { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+.pa-soon div { border: 1px dashed var(--rose-line); border-radius: 14px; padding: 12px; color: var(--ink-3); font-size: 13px; }
+.pa-soon b { display: block; color: var(--ink-2); font-size: 14px; }
+
+.pa-feed { padding: 2px 14px; }
+.pa-feed__row { display: flex; gap: 10px; align-items: flex-start; width: 100%; padding: 11px 0; border: 0; border-top: 1px solid var(--line-2); background: none; text-align: left; font-size: 14px; color: var(--ink); }
+.pa-feed__row:first-child { border-top: 0; }
+.pa-feed__row time { display: block; color: var(--ink-3); font-size: 12px; }
+.pa-feed__empty { color: var(--ink-3); font-size: 14px; margin: 12px 0; }

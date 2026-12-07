@@ -30,6 +30,18 @@ export default defineConfig({
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,mjs}'],
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
         importScripts: ['sw-notify.js'],
+        // Los datos del mapa (public/geo: .json/.txt, fuera de globPatterns) no se precachean: se guardan al usarlos.
+        runtimeCaching: [
+          {
+            urlPattern: ({ url }) => url.pathname.includes('/geo/'),
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'scheura-geo',
+              expiration: { maxEntries: 300, maxAgeSeconds: 90 * 24 * 60 * 60 },
+              cacheableResponse: { statuses: [0, 200] },
+            },
+          },
+        ],
       },
     }),
   ],

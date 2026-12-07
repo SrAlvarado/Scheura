@@ -1,8 +1,16 @@
 // Protocolo entre la app (src/) y el servidor (server/). Lo importan ambos: mantener sin dependencias.
 
-/** Tablas que se sincronizan. 'chunks' = trozos cifrados del contenido de los adjuntos. */
-export type SyncTable = 'subjects' | 'tasks' | 'exams' | 'attachments' | 'settings' | 'chunks';
-export const SYNC_TABLES: SyncTable[] = ['subjects', 'tasks', 'exams', 'attachments', 'settings', 'chunks'];
+/**
+ * Tablas que se sincronizan. 'chunks' = trozos cifrados del contenido de los adjuntos.
+ * members/places/todos/activity/presence = espacio compartido «Pareja» (otro espacio, otro código).
+ */
+export type SyncTable =
+  | 'subjects' | 'tasks' | 'exams' | 'attachments' | 'settings' | 'chunks'
+  | 'members' | 'places' | 'todos' | 'activity' | 'presence';
+export const SYNC_TABLES: SyncTable[] = [
+  'subjects', 'tasks', 'exams', 'attachments', 'settings', 'chunks',
+  'members', 'places', 'todos', 'activity', 'presence',
+];
 
 /**
  * Un cambio de un registro. `data` es el registro cifrado en el cliente (AES-GCM, base64url de iv‖ciphertext);

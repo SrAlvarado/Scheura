@@ -6,6 +6,7 @@ import { getSettings } from './db/db';
 import { startReminderLoop } from './lib/notifications';
 import { startPushLoop } from './push/push';
 import { startSyncLoop } from './sync/engine';
+import { startCoupleLoop } from './couple/repo';
 
 // Cada pantalla vive en src/features/<área>/<Pantalla>.tsx con export default.
 const Hoy = lazy(() => import('./features/home/Hoy'));
@@ -28,17 +29,20 @@ const Ajustes = lazy(() => import('./features/settings/Ajustes'));
 const Asignaturas = lazy(() => import('./features/settings/Asignaturas'));
 const Bienvenida = lazy(() => import('./features/settings/Bienvenida'));
 const Sync = lazy(() => import('./features/settings/Sync'));
+const Pareja = lazy(() => import('./features/pareja/Pareja'));
+const MapaPareja = lazy(() => import('./features/pareja/map/MapaPareja'));
 
 function FirstRun() {
   const nav = useNavigate();
   useEffect(() => {
     getSettings().then((s) => {
-      if (!s.onboarded && !location.hash.includes('bienvenida')) nav('/bienvenida', { replace: true });
+      if (!s.onboarded && !location.hash.includes('bienvenida') && !location.hash.includes('pareja')) nav('/bienvenida', { replace: true });
     });
     const stopRem = startReminderLoop();
     const stopPush = startPushLoop();
     const stopSync = startSyncLoop();
-    return () => { stopRem(); stopPush(); stopSync(); };
+    const stopCouple = startCoupleLoop();
+    return () => { stopRem(); stopPush(); stopSync(); stopCouple(); };
   }, [nav]);
   return null;
 }
@@ -75,6 +79,8 @@ export default function App() {
             <Route path="/ajustes/avisos" element={<Avisos />} />
             <Route path="/ajustes/sincronizar" element={<Sync />} />
             <Route path="/sync" element={<Sync />} />
+            <Route path="/pareja" element={<Pareja />} />
+            <Route path="/pareja/mapa" element={<MapaPareja />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>

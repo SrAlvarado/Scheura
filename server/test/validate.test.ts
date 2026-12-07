@@ -27,6 +27,16 @@ describe('parseSyncRequest', () => {
     expect(r.changes[1]).toEqual({ table: 'chunks', id: 'c1', updatedAt: 6, deleted: true });
   });
 
+  it('accepts the shared «Pareja» tables', () => {
+    const tables = ['members', 'places', 'todos', 'activity', 'presence'];
+    const r = parseSyncRequest({
+      space: SPACE,
+      cursor: 0,
+      changes: tables.map((table, i) => ({ table, id: `x${i}`, updatedAt: 1, deleted: false, data: 'abc' })),
+    });
+    expect(r.changes.map((c) => c.table)).toEqual(tables);
+  });
+
   it('defaults missing changes to []', () => {
     expect(parseSyncRequest({ space: SPACE, cursor: 3 }).changes).toEqual([]);
   });

@@ -23,6 +23,11 @@ const PATHS: Record<string, string> = {
   move: 'M5 12h14M13 6l6 6-6 6',
   download: 'M12 3v12M8 11l4 4 4-4M5 19h14',
   upload: 'M12 15V3M8 7l4-4 4 4M5 19h14',
+  heart: 'M12 20s-7-4.4-9-8.9C1.7 7.9 3.6 5 6.8 5c1.9 0 3.3 1 4.2 2.4L12 9l1-1.6C13.9 6 15.3 5 17.2 5c3.2 0 5.1 2.9 3.8 6.1C19 15.6 12 20 12 20z',
+  map: 'M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14',
+  lock: 'M7 11h10a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6a2 2 0 0 1 2-2zM8 11V8a4 4 0 0 1 8 0v3',
+  pin: 'M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12zM12 7.5a2.5 2.5 0 1 0 0 5 2.5 2.5 0 0 0 0-5z',
+  star: 'M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z',
 };
 
 export function Icon({ name, size = 22, stroke = 1.9, className }: { name: keyof typeof PATHS | string; size?: number; stroke?: number; className?: string }) {

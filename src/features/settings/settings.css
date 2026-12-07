@@ -122,3 +122,4 @@
 @media (min-width: 900px) {
   .welcome { padding-top: 48px; padding-bottom: 48px; }
 }
+.settings-heart { width: 28px; height: 28px; border-radius: 8px; background: var(--rose); color: var(--pink); display: inline-grid; place-items: center; }

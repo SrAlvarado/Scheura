@@ -137,6 +137,8 @@ export interface Settings {
   onboarded: boolean;
   /** Recordatorios por defecto por tipo */
   defaultReminders: Record<TaskType, Reminder[]>;
+  /** Espacio «Pareja» al que pertenece esta persona (viaja con los ajustes para que sus otros dispositivos se unan solos) */
+  couple?: { code: string; memberId: string; name: string };
 }
 
 /** Elemento de agenda ya expandido (incluye ocurrencias de repeticiones y exámenes). */

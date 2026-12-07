@@ -1,0 +1,7 @@
+Datos del mapa de Scheura
+
+Fronteras de países y provincias: Natural Earth (https://www.naturalearthdata.com), dominio público.
+  ne_50m_admin_0_countries, ne_10m_admin_1_states_provinces (simplificados).
+
+Ciudades: GeoNames (https://www.geonames.org), cities5000, licencia CC BY 4.0
+  (https://creativecommons.org/licenses/by/4.0/). Filtradas y recortadas.
